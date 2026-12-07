@@ -10,9 +10,6 @@ import EditEmployee from './pages/EditEmployee';
 import NotFound from './pages/NotFound';
 import Footer from './components/Footer';
 
-// TODO LIST
-// - make nav items conditionally render if logged in/out
-
 export default function App() {
   return (
     <>

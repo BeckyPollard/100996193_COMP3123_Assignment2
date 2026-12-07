@@ -1,9 +1,6 @@
 import {Link, useNavigate} from 'react-router-dom';
 import {useAuth} from '../context/AuthContext';
 
-// TODO
-// - Conditionally render nav items based on auth status
-
 const Header = () => {
   const {isAuthenticated, logout} = useAuth();
   const navigate = useNavigate();
