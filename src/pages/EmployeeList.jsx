@@ -1,6 +1,6 @@
 import {useEffect, useState} from 'react';
 import {Link} from 'react-router-dom';
-import {getEmployees, deleteEmployee} from '../api/employeeApi';
+import {getEmployees, searchEmployees, deleteEmployee} from '../api/employeeApi';
 import {extractErrorMessages, formatSalary, formatDateDisplay, getProfileImageUrl} from '../utils/utils';
 
 const EmployeeList = () => {
@@ -9,22 +9,46 @@ const EmployeeList = () => {
   const [error, setError] = useState('');
   const [deletingId, setDeletingId] = useState(null);
 
-  const fetchEmployees = async () => {
-    setLoading(true);
-    setError('');
-    try {
-      const response = await getEmployees();
-      setEmployees(response.data);
-    } catch(err) {
-      setError(extractErrorMessages(err, 'Failed to load employees.'));
-    } finally {
-      setLoading(false);
-    }
-  };
+  const [department, setDepartment] = useState('');
+  const [position, setPosition] = useState('');
+
+  const isSearching = Boolean(department.trim() || position.trim());
 
   useEffect(() => {
-    fetchEmployees();
-  }, []);
+    const timer = setTimeout(async () => {
+      setLoading(true);
+      setError('');
+      try {
+        if(!department.trim() && !position.trim()) {
+          const response = await getEmployees();
+          setEmployees(response.data);
+        } else {
+          const params = {};
+
+          if(department.trim()) {
+            params.department = department.trim();
+          }
+          if(position.trim()) {
+            params.position = position.trim();
+          }
+
+          const response = await searchEmployees(params);
+          setEmployees(response.data);
+        }
+      } catch(err) {
+        setError(extractErrorMessages(err, 'Failed to load employees!!'));
+      } finally {
+        setLoading(false);
+      }
+    }, 400);
+
+    return () => clearTimeout(timer);
+  }, [department, position]);
+
+  const handleClearSearch = () => {
+    setDepartment('');
+    setPosition('');
+  };
 
   const handleDelete = async (emp) => {
     const confirmed = window.confirm(`Are you sure you want to delete ${emp.first_name} ${emp.last_name}? This cannot be undone. We promise the associated human will not be deleted IRL.`);
@@ -49,6 +73,35 @@ const EmployeeList = () => {
       <button><Link to='/employees/add'>+ Add Employee</Link></button>
 
       {error && <div>{error}</div>}
+
+      <div className='search'>
+        <div>
+          <label htmlFor='search-department'>Department:</label>
+          <input
+            id='search-department'
+            type='text'
+            value={department}
+            onChange={(e) => setDepartment(e.target.value)}
+            placeholder='Filter by department'
+          />
+        </div>
+
+        <div>
+          <label htmlFor='search-position'>Position:</label>
+          <input
+            id='search-position'
+            type='text'
+            value={position}
+            onChange={(e) => setPosition(e.target.value)}
+            placeholder='Filter by position'
+          />
+        </div>
+
+        <button type='button' onClick={handleClearSearch} disabled={!isSearching}>
+          Clear Search
+        </button>
+      </div>
+
       <div className='error'>
         <p>&nbsp;{error && <>{error}</>}</p>
       </div>
@@ -56,7 +109,9 @@ const EmployeeList = () => {
       {loading ? (
         <p className='emptyState'>Loading employees...</p>
       ) : employees.length === 0 ? (
-        <p className='emptyState'>No employees... yet!</p>
+          <p className='emptyState'>
+            {isSearching ? 'No employees matching your search.' : 'No employees... yet!'}
+          </p>
       ) : (
         <table>
           <thead>

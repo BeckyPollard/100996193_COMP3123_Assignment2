@@ -15,6 +15,25 @@
     margin-right: 10px;
   }
 
+  .search {
+    background: var(--primary-light);
+    border-radius: 10px;
+    padding: 10px;
+    margin-top: 10px;
+
+    > div {
+      margin-bottom: 10px;
+    }
+
+    input {
+      margin-left: 10px;
+    }
+
+    button[disabled] {
+      opacity: 0.4;
+    }
+  }
+
   .placeholder-img {
     background-color: var(--primary-light);
     height: 45px;

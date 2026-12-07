@@ -38,3 +38,7 @@ button {
     color: #000;
   }
 }
+
+button[disabled], input[disabled] {
+  cursor: not-allowed;
+}
