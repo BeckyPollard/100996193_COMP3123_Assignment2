@@ -45,7 +45,7 @@ Start the server using `npm run dev` (development) or `npm start` (runs on port 
 
 #### Frontend Setup
 
-Navigate to `frontend/`, run `npm install`, configure `.env`, and start with `npm run dev` (runs on port 3333).
+Run `npm install`, configure `.env`, and start with `npm run dev` (runs on port 3333).
 
 ## API Testing
 Import the provided Postman collection, set your base URL, and test endpoints using the returned bearer tokens for your logins.
