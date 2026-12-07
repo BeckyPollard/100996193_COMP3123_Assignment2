@@ -1,16 +1,31 @@
+@import 'reset.css';
+@import 'typography.css';
+@import 'forms.css';
+@import 'header.css';
+@import 'footer.css';
+@import 'login.css';
+
 :root {
   /* VARIABLES */
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
+  --text: #666;
+  --white: #fff;
+  --primary: #62cbff;
+  --primary-accent: #0075d4;
+
+  --maxwidth: 1020px;
 
   --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
   --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
   --mono: ui-monospace, Consolas, monospace;
+  background-color: var(--primary);
+}
+
+main {
+  background-color: var(--white);
+
+  > div {
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px;
+  }
 }

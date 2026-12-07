@@ -1,0 +1,41 @@
+form {
+
+  > div {
+    margin-bottom: 10px;
+    flex: 1;
+  }
+
+  label {
+    width: 100%;
+    display: block;
+    margin-bottom: 5px;
+  }
+
+  input {
+    padding: 5px 10px;
+    width: calc(100% - 20px);
+    margin-bottom: 5px;
+    border: 0;
+    outline: solid 1px var(--text);
+    border-radius: 5px;
+  }
+
+  button {
+    background: var(--primary);
+    border: 0;
+    padding: 5px 10px;
+    border-radius: 5px;
+    color: var(--white);
+
+    &:hover {
+      background-color: var(--primary-accent);
+      cursor: pointer;
+    }
+
+    &:disabled {
+      background-color: #999;
+      color: #000;
+    }
+
+  }
+}

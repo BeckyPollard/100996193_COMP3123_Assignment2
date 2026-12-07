@@ -1,0 +1,27 @@
+:root {
+  color: var(--text);
+  font-family: sans-serif;
+}
+
+h1 {
+  margin-right: 20px;
+  font-size: 30px;
+}
+h2 {
+  font-size: 30px;
+  color: var(--primary);
+}
+
+a {
+  color: var(--primary-accent);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--primary);
+    text-decoration: underline;
+  }
+}
+
+.error {
+  color: #f00;
+}

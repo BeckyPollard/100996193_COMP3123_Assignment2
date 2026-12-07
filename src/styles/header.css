@@ -1,0 +1,30 @@
+header {
+  width: 100%;
+  background: var(--primary);
+  color: var(--primary-accent);
+  
+  div {
+    display: flex;
+    justify-content: space-between;
+    max-width: var(--maxwidth);
+    padding: 20px;
+    margin: 0 auto;
+  }
+  
+  nav ul {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    height: 100%;
+  }
+  
+  a {
+    color: var(--primary-accent);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--white);
+      text-decoration: underline;
+    }
+  }
+}
