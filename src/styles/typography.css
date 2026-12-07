@@ -26,3 +26,10 @@ a {
 .error {
   color: #f00;
 }
+
+button a, button:hover a {
+  color: var(--white);
+}
+button:hover a {
+  text-decoration: underline;
+}

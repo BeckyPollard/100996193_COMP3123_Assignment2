@@ -76,16 +76,18 @@ const EmployeeList = () => {
               return (
                 <tr key={emp._id}>
                   <td>
-                    {imgUrl ? (
-                      <img
-                        src={imgUrl}
-                        alt={`${emp.first_name} ${emp.last_name}`}
-                      />
-                    ) : (
-                      <div className='placeholder-img'>
-                        {emp.first_name?.[0]}{emp.last_name?.[0]}
-                      </div>
-                    )}
+                    <div>
+                      {imgUrl ? (
+                        <img
+                          src={imgUrl}
+                          alt={`${emp.first_name} ${emp.last_name}`}
+                        />
+                      ) : (
+                        <div className='placeholder-img'>
+                          {emp.first_name?.[0]}{emp.last_name?.[0]}
+                        </div>
+                      )}
+                    </div>
                   </td>
                   <td>{emp.first_name} {emp.last_name}</td>
                   <td>{emp.position}</td>

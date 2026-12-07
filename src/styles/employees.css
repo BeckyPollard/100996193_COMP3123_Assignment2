@@ -1,4 +1,4 @@
-#employees-page {
+#employees-page, #add-employees-page, #view-employee-page {
 
   .emptyState {
     text-align: center;
@@ -7,8 +7,12 @@
   h2 {
     margin-bottom: 10px;
   }
-  h2 + a {
+  h2 + a, h2 + button {
     margin-top: 10px;
+  }
+
+  button:not(:last-of-type) {
+    margin-right: 10px;
   }
 
   .placeholder-img {
@@ -20,6 +24,12 @@
     justify-content: center;
     align-items: center;
     margin: 0 auto;
+  }
+
+  &> img {
+    max-width: 200px;
+    max-height: 400px;
+    margin: 20px 0;
   }
 
   table {
@@ -44,6 +54,18 @@
       text-align: center;
       vertical-align: middle;
 
+      &:first-of-type > div {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 45px;
+
+        img {
+          max-width: 45px;
+          max-height: 45px;
+        }
+      }
+
       div {
         display: flex;
         justify-content: center;
@@ -54,6 +76,21 @@
     }
     tbody tr:hover {
       background-color: var(--primary-light);
+    }
+  }
+
+  form {
+    margin-top: 20px;
+
+    button {
+
+      &:not(:last-of-type) {
+        margin-right: 10px;
+      }
+
+      a {
+        color: #fff;
+      }
     }
   }
 }
