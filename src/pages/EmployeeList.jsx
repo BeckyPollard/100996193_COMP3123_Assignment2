@@ -46,7 +46,7 @@ const EmployeeList = () => {
   return (
     <section id='employees-page'>
       <h2>My Employees</h2>
-      <Link to='/employees/add'>+ Add Employee</Link>
+      <button><Link to='/employees/add'>+ Add Employee</Link></button>
 
       {error && <div>{error}</div>}
       <div className='error'>

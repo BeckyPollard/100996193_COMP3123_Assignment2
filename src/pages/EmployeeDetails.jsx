@@ -30,7 +30,7 @@ const EmployeeDetails = () => {
     return (
       <section className='view-employee-page'>
         <div className='error'>{error}</div>
-        <Link to='/employees' className='btn btn-secondary'>← Back to Employees</Link>
+        <button><Link to='/employees'>Back to Employees</Link></button>
       </section>
     );
   }
