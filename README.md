@@ -11,6 +11,8 @@
 * **Backend (GitHub Repo):** https://github.com/BeckyPollard/100996193_COMP3123_Assignment1
 
 ## Project Overview
+This application was created for learning purposes.
+
 A full-stack MERN employee management system built on top of the Assignment 1 REST API. Features include a React frontend, profile picture uploads, search by department/position, strict CORS policies, and cloud deployments across Netlify, Render, and MongoDB Atlas.
 
 ## Tech Stack
