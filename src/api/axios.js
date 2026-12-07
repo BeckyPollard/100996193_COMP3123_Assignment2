@@ -17,7 +17,13 @@ api.interceptors.response.use((response) => response, (error) => {
   if (error.response) {
     if (error.response.status === 401) {
       localStorage.removeItem('token');
+      localStorage.removeItem('user');
+
+      if(window.location.pathname !== '/login') {
+        window.location.href = '/login';
+      }
     }
+
     if (error.response.status === 429) {
       error.message = 'Too many requests. Please wait a moment and try again.';
     }

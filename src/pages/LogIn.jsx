@@ -44,6 +44,7 @@ const LogIn = () => {
         throw new Error('Auth token missing from server response.');
       }
 
+      localStorage.setItem('token', token);
       login(token, response.data.user || { username: trimmed });
       navigate(from, { replace: true });
     } catch (err) {
@@ -90,7 +91,7 @@ const LogIn = () => {
             autoComplete='current-password'
           />
           <p className='error'>
-            &nbsp;{fieldErrors.identifier && <>{fieldErrors.identifier}</>}
+            &nbsp;{fieldErrors.password && <>{fieldErrors.password}</>}
           </p>
         </div>
 
