@@ -4,6 +4,7 @@
 @import 'header.css';
 @import 'footer.css';
 @import 'auth.css';
+@import 'employees.css';
 
 :root {
   /* VARIABLES */
@@ -11,6 +12,7 @@
   --white: #fff;
   --primary: #62cbff;
   --primary-accent: #0075d4;
+  --primary-light: #62cbff30;
 
   --maxwidth: 1020px;
 
@@ -27,5 +29,6 @@ main {
     width: 100%;
     margin: 0 auto;
     padding: 20px;
+    max-width: var(--maxwidth);
   }
 }

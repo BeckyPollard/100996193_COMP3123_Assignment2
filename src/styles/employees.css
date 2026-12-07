@@ -1,0 +1,59 @@
+#employees-page {
+
+  .emptyState {
+    text-align: center;
+  }
+
+  h2 {
+    margin-bottom: 10px;
+  }
+  h2 + a {
+    margin-top: 10px;
+  }
+
+  .placeholder-img {
+    background-color: var(--primary-light);
+    height: 45px;
+    width: 45px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
+  }
+
+  table {
+    outline: solid 1px var(--text);
+    width: 100%;
+
+    th, tr:not(:last-of-type) {
+      border-bottom: solid 1px var(--text);
+    }
+    th, td {
+      padding: 5px;
+
+      &:not(:last-of-type) {
+        border-right: solid 1px var(--text);
+      }
+    }
+    thead {
+      background: var(--primary);
+      color: var(--white);
+    }
+    td {
+      text-align: center;
+      vertical-align: middle;
+
+      div {
+        display: flex;
+        justify-content: center;
+        gap: 5px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+    }
+    tbody tr:hover {
+      background-color: var(--primary-light);
+    }
+  }
+}
