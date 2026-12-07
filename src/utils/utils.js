@@ -50,5 +50,10 @@ export const formatDateInput = (isoString) => {
 export const getProfileImageUrl = (profilePicturePath) => {
   if(!profilePicturePath) return null;
   if(profilePicturePath.startsWith('http')) return profilePicturePath;
-  return `${API_BASE_URL}${profilePicturePath}`;
+  const cleanBase = API_BASE_URL.replace(/\/+$/, '');
+  const cleanPath = profilePicturePath.startsWith('/')
+    ? profilePicturePath
+    : `/${profilePicturePath}`;
+  return `${cleanBase}${cleanPath}`;
 };
+
