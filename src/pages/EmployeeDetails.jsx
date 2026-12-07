@@ -1,6 +1,6 @@
 const EmployeeDetails = () => {
   return (
-    <h1>EmployeeDetails</h1>
+    <h2>EmployeeDetails</h2>
   );
 };
 

@@ -1,6 +1,6 @@
 const NotFound = () => {
   return (
-    <h1>NotFound</h1>
+    <h2>NotFound</h2>
   );
 };
 

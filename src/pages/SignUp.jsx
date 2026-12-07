@@ -1,6 +1,6 @@
 const SignUp = () => {
   return (
-    <h1>SignUp</h1>
+    <h2>SignUp</h2>
   );
 };
 
