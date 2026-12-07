@@ -60,9 +60,9 @@ VITE_API_BASE_URL=___________________________________
 
 ## API
 API requests must use the following base URL paths:
-* User Accounts: http://localhost:3000/api/v1/user
-* Employee Management: http://localhost:3000/api/v1/emp
-* System Health: http://localhost:3000/api/v1
+* User Accounts: https://one00996193-comp3123-assignment1.onrender.com/api/v1/user
+* Employee Management: https://one00996193-comp3123-assignment1.onrender.com/api/v1/emp/employees/
+* System Health: https://one00996193-comp3123-assignment1.onrender.com/api/v1/health
 
 ## Authentication, Authorization & Security
 The API enforces strict, stateless security to protect resources and manage user access control. To hit protected routes clients need to send their issued JWT back to the server inside a request header in bearer scheme format. Every route under the /api/v1/emp/employees path is protected by the authenticate.js middleware.
