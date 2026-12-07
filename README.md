@@ -151,5 +151,7 @@ Native file logger for the backend tracks HTTP methods, URLs, and validation eve
 ## Health Check
 Accessible at `/health` returning JSON status and uptime metrics.
 
+<img width="318" height="123" alt="Screenshot 2026-12-07 at 2 58 00 AM" src="https://github.com/user-attachments/assets/c9672926-c5f7-49b8-adc8-334815664df8" />
+
 ## Known Limitations
 * Render's free tier uses an ephemeral file system (resetting local `/uploads` on spin-down/redeploy) and experiences ~30–50 second cold starts after 15 minutes of inactivity. Which is totally fine though!
