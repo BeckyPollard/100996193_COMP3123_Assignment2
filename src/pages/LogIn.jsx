@@ -73,9 +73,9 @@ const LogIn = () => {
             disabled={isSubmitting}
             autoComplete='username'
           />
-            <p className='error'>
-              &nbsp;{fieldErrors.identifier && <>{fieldErrors.identifier}</>}
-            </p>
+          <p className='error'>
+            &nbsp;{fieldErrors.identifier && <>{fieldErrors.identifier}</>}
+          </p>
         </div>
 
         <div>

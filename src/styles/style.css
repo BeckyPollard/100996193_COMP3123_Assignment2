@@ -3,7 +3,7 @@
 @import 'forms.css';
 @import 'header.css';
 @import 'footer.css';
-@import 'login.css';
+@import 'auth.css';
 
 :root {
   /* VARIABLES */

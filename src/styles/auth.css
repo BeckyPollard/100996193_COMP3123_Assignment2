@@ -1,4 +1,4 @@
-#login-page {
+#login-page, #signup-page {
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -13,6 +13,7 @@
     justify-content: space-between;
     gap: 0 20px;
     flex-wrap: wrap;
+    min-width: 600px;
 
     button {
       flex: 0 0 100%
